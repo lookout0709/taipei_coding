@@ -39,7 +39,17 @@ LINE_TEXT_LIMIT = 5000
 app = Flask(__name__)
 handler = WebhookHandler(LINE_CHANNEL_SECRET)
 line_config = Configuration(access_token=LINE_CHANNEL_ACCESS_TOKEN)
-claude = anthropic.Anthropic()  # 從環境變數 ANTHROPIC_API_KEY 讀取金鑰
+# 從環境變數 ANTHROPIC_API_KEY 讀取金鑰。
+# 若金鑰沒有綁定工作區（例如 sk-ant-usr- 開頭的使用者金鑰），
+# 需設定 ANTHROPIC_WORKSPACE_ID，每個請求都會帶上 anthropic-workspace-id header。
+ANTHROPIC_WORKSPACE_ID = os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()
+claude = anthropic.Anthropic(
+    default_headers=(
+        {"anthropic-workspace-id": ANTHROPIC_WORKSPACE_ID}
+        if ANTHROPIC_WORKSPACE_ID
+        else None
+    )
+)
 
 # 對話紀錄存在記憶體：重新啟動（例如 Render 免費方案休眠）後會清空
 histories: dict[str, deque] = defaultdict(lambda: deque(maxlen=MAX_HISTORY))

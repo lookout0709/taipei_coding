@@ -46,7 +46,7 @@ ngrok http 5000
 
 1. 把專案推到 GitHub
 2. Render → New → Blueprint → 選這個 repo（會讀 `render.yaml`）
-3. 填入 `LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`、`ANTHROPIC_API_KEY`
+3. 填入 `LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`、`ANTHROPIC_API_KEY`；若金鑰是 `sk-ant-usr-` 開頭，另外填 `ANTHROPIC_WORKSPACE_ID`（Console → 設定 → 工作區的 ID，例如 Default 的 `wrkspc_...`）
 4. 部署完成後，Webhook URL 改成 `https://<你的服務>.onrender.com/callback`
 
 > **注意**：Render 免費方案閒置 15 分鐘會休眠，喚醒要數十秒，第一則訊息可能來不及回覆，對話紀錄也會清空。正式使用建議升級付費方案，或之後改用資料庫存對話。
